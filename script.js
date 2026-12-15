@@ -1,16 +1,12 @@
-/* ==========================================
-   Yash Pandey Portfolio — Light Theme v4
-   7 Publications · Social Links · Particles
-   ========================================== */
-
+/* =========================================================
+   Yash Pandey Portfolio — "Aurora Grid" v5
+   ========================================================= */
 function setHTML(id,h){const e=document.getElementById(id);if(e&&typeof h==="string")e.innerHTML=h}
 function setText(id,t){const e=document.getElementById(id);if(e&&typeof t==="string")e.textContent=t}
-function setList(id,items){const e=document.getElementById(id);if(e&&Array.isArray(items))e.innerHTML=items.map(i=>`<li>${i}</li>`).join("")}
+function setList(id,items){const e=document.getElementById(id);if(e&&Array.isArray(items))e.innerHTML=items.map((i,n)=>`<li data-i="${String(n+1).padStart(2,"0")}">${i}</li>`).join("")}
 function setDocLang(l){document.documentElement.setAttribute("lang",l||"en")}
+const reduceMotion=window.matchMedia("(prefers-reduced-motion:reduce)").matches;
 
-/* ================================================
-   PUBLICATIONS (Google Scholar / ResearchGate)
-   ================================================ */
 const publications=[
   {type:"chapter",year:"2026",title:"Revolutionizing Consumer Experience With Digital Twins and the Metaverse",authors:"Y. Pandey, D.S. Simatupang, A.M. Widodo, P. Setiawati, R. Isad",venue:"IGI Global",doi:""},
   {type:"conference",year:"2025",title:"A Unified PV–BESS Capacity Estimation Framework for Rural Microgrids: From Equatorial Roots to Global Regions",authors:"H. Matsuo, Y. Pandey",venue:"IEEE Xplore",doi:""},
@@ -21,19 +17,6 @@ const publications=[
   {type:"journal",year:"2024",title:"Advancing Sustainable Energy: Exploring New Frontiers and Opportunities in the Green Transition",authors:"N. Soni, P.K. Singh, S. Mallick, Y. Pandey, S. Tiwari, A. Mishra, A. Tiwari",venue:"Wiley — Advanced Sustainable Systems",doi:"https://doi.org/10.1002/adsu.202400160"}
 ];
 
-function renderPublications(){
-  const el=document.getElementById("publications-list");if(!el)return;
-  el.innerHTML=publications.map(p=>{
-    const tc=p.type==="journal"?"journal":p.type==="conference"?"conference":"chapter";
-    const tl=p.type==="journal"?"Journal":p.type==="conference"?"Conference":"Book Chapter";
-    const dl=p.doi?` · <a href="${p.doi}" target="_blank" rel="noopener">DOI ↗</a>`:"";
-    return `<div class="pub-item"><div class="pub-title">${p.title}</div><div class="pub-meta"><span class="pub-tag ${tc}">${tl}</span>${p.authors} · <em>${p.venue}</em> · ${p.year}${dl}</div></div>`;
-  }).join("");
-}
-
-/* ================================================
-   CONTENT — 5 LANGUAGES
-   ================================================ */
 const content={
   en:{
     docLang:"en",
@@ -83,12 +66,39 @@ const content={
   ko:{docLang:"ko",nav:{about:"소개",education:"학력",experience:"경력",skills:"기술",research:"연구",volunteer:"봉사",references:"추천인",contact:"연락처"},heroEyebrow:"박사과정 · 시즈오카대학교",heroTitle:"야시 판데이",heroSubtitle:"하이브리드 재생에너지 마이크로그리드·AI 최적화·데이터 기반 농촌 전력화",heroCta:"보러가기",heroCtaScholar:"Google Scholar",stats:{pubs:"7",pubsL:"출판물",citations:"47",citationsL:"인용",countries:"4",countriesL:"국가",years:"6+",yearsL:"연구 경력"},aboutTitle:"소개",aboutText:"시즈오카대학교 전기공학 박사과정생.",aboutHobbies:"<strong>취미:</strong> 축구·시·기타·여행·사진·요리",aboutAffiliations:"<strong>소속:</strong>",aboutAffiliationsList:["IAAM"],aboutFreelance:"<strong>프리랜스:</strong>",aboutFreelanceList:["Japan Development","SALA Energy","Akamatsu Electric"],aboutAddress:"<strong>주소:</strong> 아케보노 102호",educationTitle:"학력",educationList:["<strong>박사</strong> — 시즈오카대","<strong>석사</strong> — 시즈오카대 (GPA 2.9)","<strong>ADIS</strong>","<strong>학사</strong> — KIIT","12학년","10학년"],experienceTitle:"경력",experienceList:["<strong>RA</strong>","<strong>TA</strong>","난화대","아시아대","TATA POWER","KIIT"],skillsTitle:"기술",skillsLanguagesTitle:"언어",skillsLanguagesList:["영어","일본어","힌디어","보즈푸리어","벵골어","오리아어"],skillsCoursesTitle:"과정",skillsCoursesList:["TCS iON","IIT 칸푸르"],skillsCertificationsTitle:"자격",skillsCertificationsList:["VV Giri","IEEE","TATA-POWER"],researchTitle:"연구 및 출판",researchAreasTitle:"연구 분야",conferencesTitle:"학회",conferencesList:["난화대","KOSMOS","JSES 2024","KIIT"],volunteerTitle:"봉사",volunteerText:"ATTAC NGO",referencesTitle:"추천인",referencesList:["Prof. Haga","Prof. Matsuo","Dr. Yamamoto","Prof. Patnaik","Prof. Maity","Prof. Nayak","Prof. Ching","Mr. Sanatan"],contactTitle:"연락처",contactEmail:"이메일: yashpdelhi@gmail.com",contactInstitutionalEmail:"pandey.yash.23@shizuoka.ac.jp",contactPhone:"+81-7090976618"}
 };
 
-/* ================================================ */
+/* ---------- Publications with filters ---------- */
+function renderPublications(){
+  const el=document.getElementById("publications-list");if(!el)return;
+  const L={journal:"Journal",conference:"Conference",chapter:"Book Chapter"};
+  el.innerHTML=publications.map(p=>{
+    const dl=p.doi?` · <a href="${p.doi}" target="_blank" rel="noopener">DOI ↗</a>`:"";
+    return `<div class="pub-item" data-type="${p.type}"><div class="pub-year">${p.year}</div><div><div class="pub-title">${p.title}</div><div class="pub-meta"><span class="pub-tag ${p.type}">${L[p.type]||"Chapter"}</span>${p.authors} · <em>${p.venue}</em>${dl}</div></div></div>`;
+  }).join("");
+}
+function initPubFilters(){
+  const w=document.getElementById("pub-filters");if(!w)return;
+  w.addEventListener("click",e=>{
+    const b=e.target.closest(".filter");if(!b)return;
+    w.querySelectorAll(".filter").forEach(x=>x.classList.toggle("is-active",x===b));
+    const f=b.dataset.f;
+    document.querySelectorAll(".pub-item").forEach(p=>p.classList.toggle("hide",f!=="all"&&p.dataset.type!==f));
+  });
+}
+
+/* ---------- Apply content ---------- */
+function splitTitle(){
+  const h=document.getElementById("hero-title");if(!h||reduceMotion)return;
+  const t=h.textContent;
+  h.innerHTML=[...t].map((c,i)=>c===" "?" ":`<span class="ch" style="animation-delay:${.15+i*.04}s">${c}</span>`).join("");
+}
 function applyContent(d){
   setDocLang(d.docLang);
-  if(d.nav){setText("nav-about",d.nav.about);setText("nav-education",d.nav.education);setText("nav-experience",d.nav.experience);setText("nav-skills",d.nav.skills);setText("nav-research",d.nav.research);setText("nav-volunteer",d.nav.volunteer);setText("nav-references",d.nav.references);setText("nav-contact",d.nav.contact)}
-  setText("hero-eyebrow",d.heroEyebrow);setHTML("hero-title",d.heroTitle);setHTML("hero-subtitle",d.heroSubtitle);setText("hero-cta",d.heroCta);setText("hero-cta-scholar",d.heroCtaScholar);
-  if(d.stats){setText("stat-pubs",d.stats.pubs);setText("stat-pubs-l",d.stats.pubsL);setText("stat-citations",d.stats.citations);setText("stat-citations-l",d.stats.citationsL);setText("stat-countries",d.stats.countries);setText("stat-countries-l",d.stats.countriesL);setText("stat-years",d.stats.years);setText("stat-years-l",d.stats.yearsL)}
+  if(d.nav)Object.keys(d.nav).forEach(k=>setText("nav-"+k,d.nav[k]));
+  setText("hero-eyebrow",d.heroEyebrow);setText("hero-title",d.heroTitle);splitTitle();
+  setHTML("hero-subtitle",d.heroSubtitle);setText("hero-cta",d.heroCta);setText("hero-cta-scholar",d.heroCtaScholar);
+  if(d.stats){const s=d.stats;
+    [["pubs",s.pubs],["citations",s.citations],["countries",s.countries],["years",s.years]].forEach(([k,v])=>{const e=document.getElementById("stat-"+k);if(e){e.dataset.target=v;e.textContent=v}});
+    setText("stat-pubs-l",s.pubsL);setText("stat-citations-l",s.citationsL);setText("stat-countries-l",s.countriesL);setText("stat-years-l",s.yearsL)}
   setHTML("about-title",d.aboutTitle);setHTML("about-text",d.aboutText);setHTML("about-hobbies",d.aboutHobbies);setHTML("about-affiliations",d.aboutAffiliations);setList("about-affiliations-list",d.aboutAffiliationsList);setHTML("about-freelance",d.aboutFreelance);setList("about-freelance-list",d.aboutFreelanceList);setHTML("about-address",d.aboutAddress);
   setHTML("education-title",d.educationTitle);setList("education-list",d.educationList);
   setHTML("experience-title",d.experienceTitle);setList("experience-list",d.experienceList);
@@ -99,56 +109,108 @@ function applyContent(d){
   setHTML("contact-title",d.contactTitle);setHTML("contact-email",d.contactEmail);setHTML("contact-institutional-email",d.contactInstitutionalEmail);setHTML("contact-phone",d.contactPhone);
 }
 
-/* Language switcher */
-function setActiveChip(l){const w=document.getElementById("lang-switcher");if(!w)return;[...w.querySelectorAll(".chip")].forEach(b=>{const a=b.getAttribute("data-lang")===l;b.classList.toggle("is-active",a);b.setAttribute("aria-pressed",a?"true":"false")})}
+/* ---------- Language + theme ---------- */
+function setActiveChip(l){document.querySelectorAll("#lang-switcher .chip").forEach(b=>{const a=b.dataset.lang===l;b.classList.toggle("is-active",a);b.setAttribute("aria-pressed",a)})}
 function changeLanguage(l){const k=content[l]?l:"en";applyContent(content[k]);setActiveChip(k);try{history.replaceState(null,"","#"+k)}catch(e){}}
-function initLanguageSwitcher(){const w=document.getElementById("lang-switcher");if(!w)return;w.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)changeLanguage(b.getAttribute("data-lang"))})}
+function initLanguageSwitcher(){const w=document.getElementById("lang-switcher");if(w)w.addEventListener("click",e=>{const b=e.target.closest(".chip");if(b)changeLanguage(b.dataset.lang)})}
+function initTheme(){
+  const root=document.documentElement,btn=document.getElementById("theme-toggle");
+  let t;try{t=localStorage.getItem("yp-theme")}catch(e){}
+  if(!t)t=window.matchMedia("(prefers-color-scheme:light)").matches?"light":"dark";
+  root.dataset.theme=t;
+  if(btn)btn.addEventListener("click",()=>{t=root.dataset.theme==="dark"?"light":"dark";root.dataset.theme=t;try{localStorage.setItem("yp-theme",t)}catch(e){}});
+}
 
-/* ================================================
-   PARTICLES — soft light-theme version
-   ================================================ */
+/* ---------- Energy-flow particles ---------- */
 function initParticles(){
-  const c=document.getElementById("particles-canvas");if(!c)return;
-  const ctx=c.getContext("2d");let w,h,particles=[];
-  const N=45,DIST=130;
-  if(window.matchMedia("(prefers-reduced-motion:reduce)").matches)return;
-  function resize(){w=c.width=window.innerWidth;h=c.height=window.innerHeight}
-  resize();window.addEventListener("resize",resize);
-  for(let i=0;i<N;i++)particles.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,r:Math.random()*1.5+.6,c:Math.random()>.5?"13,150,104":"2,132,199"});
-  function draw(){
+  const c=document.getElementById("particles-canvas");if(!c||reduceMotion)return;
+  const ctx=c.getContext("2d");let w,h,dpr=Math.min(window.devicePixelRatio||1,2),ps=[];
+  const N=window.innerWidth<700?28:55,DIST=140;const mouse={x:-999,y:-999};
+  function resize(){w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;c.style.width=w+"px";c.style.height=h+"px";ctx.setTransform(dpr,0,0,dpr,0,0)}
+  resize();addEventListener("resize",resize);
+  addEventListener("mousemove",e=>{mouse.x=e.clientX;mouse.y=e.clientY},{passive:true});
+  const cols=["52,224,161","92,200,255","245,185,66"];
+  for(let i=0;i<N;i++)ps.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,r:Math.random()*1.6+.5,c:cols[i%3]});
+  (function draw(){
     ctx.clearRect(0,0,w,h);
-    for(let i=0;i<particles.length;i++){
-      const p=particles[i];p.x+=p.vx;p.y+=p.vy;
+    const light=document.documentElement.dataset.theme==="light",a=light?.5:1;
+    for(let i=0;i<N;i++){const p=ps[i];
+      const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.hypot(dx,dy);
+      if(d<120){p.vx+=dx/d*.02;p.vy+=dy/d*.02}
+      p.vx*=.99;p.vy*=.99;p.vx+=(Math.random()-.5)*.01;p.vy+=(Math.random()-.5)*.01;
+      p.x+=p.vx;p.y+=p.vy;
       if(p.x<0)p.x=w;if(p.x>w)p.x=0;if(p.y<0)p.y=h;if(p.y>h)p.y=0;
-      p.vx*=.999;p.vy*=.999;
-      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-      ctx.fillStyle=`rgba(${p.c},.18)`;ctx.fill();
-      for(let j=i+1;j<particles.length;j++){
-        const q=particles[j],dx=p.x-q.x,dy=p.y-q.y,d=Math.sqrt(dx*dx+dy*dy);
-        if(d<DIST){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(${p.c},${(1-d/DIST)*.06})`;ctx.lineWidth=.4;ctx.stroke()}
-      }
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fillStyle=`rgba(${p.c},${.55*a})`;ctx.fill();
+      for(let j=i+1;j<N;j++){const q=ps[j],dd=Math.hypot(p.x-q.x,p.y-q.y);
+        if(dd<DIST){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle=`rgba(${p.c},${(1-dd/DIST)*.14*a})`;ctx.lineWidth=.6;ctx.stroke()}}
     }
     requestAnimationFrame(draw);
-  }
-  draw();
+  })();
 }
 
-/* Scroll utilities */
+/* ---------- Interactions ---------- */
+function initCursorGlow(){
+  const g=document.getElementById("cursor-glow");if(!g||reduceMotion||matchMedia("(hover:none)").matches){if(g)g.style.display="none";return}
+  let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y;
+  addEventListener("mousemove",e=>{tx=e.clientX;ty=e.clientY},{passive:true});
+  (function loop(){x+=(tx-x)*.12;y+=(ty-y)*.12;g.style.transform=`translate(${x-210}px,${y-210}px)`;requestAnimationFrame(loop)})();
+}
+function initSpotlight(){
+  document.addEventListener("mousemove",e=>{const c=e.target.closest&&e.target.closest(".card");if(!c)return;
+    const r=c.getBoundingClientRect();c.style.setProperty("--mx",(e.clientX-r.left)+"px");c.style.setProperty("--my",(e.clientY-r.top)+"px")},{passive:true});
+}
+function initTilt(){
+  if(reduceMotion||matchMedia("(hover:none)").matches)return;
+  document.querySelectorAll(".tilt").forEach(el=>{
+    el.addEventListener("mousemove",e=>{const r=el.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+      el.style.transform=`perspective(900px) rotateX(${-py*7}deg) rotateY(${px*7}deg) translateZ(0)`});
+    el.addEventListener("mouseleave",()=>{el.style.transform=""});
+  });
+}
+function initMagnetic(){
+  if(reduceMotion||matchMedia("(hover:none)").matches)return;
+  document.querySelectorAll(".magnetic").forEach(b=>{
+    b.addEventListener("mousemove",e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
+    b.addEventListener("mouseleave",()=>{b.style.transform=""});
+  });
+}
+function initCounters(){
+  const els=document.querySelectorAll(".stat-num");if(reduceMotion)return;
+  const o=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;o.unobserve(en.target);
+    const el=en.target,raw=el.dataset.target||el.textContent,n=parseInt(raw,10),suf=raw.replace(/[0-9]/g,"");if(isNaN(n))return;
+    const t0=performance.now(),dur=1400;
+    (function step(t){const k=Math.min((t-t0)/dur,1),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e)+suf;if(k<1)requestAnimationFrame(step)})(t0);
+  }),{threshold:.6});
+  els.forEach(e=>o.observe(e));
+}
 function initScrollReveal(){
-  if(window.matchMedia("(prefers-reduced-motion:reduce)").matches){document.querySelectorAll(".reveal,.reveal-left,.reveal-right").forEach(e=>e.classList.add("visible"));return}
-  const o=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")})},{threshold:.1,rootMargin:"0px 0px -30px 0px"});
-  document.querySelectorAll(".reveal,.reveal-left,.reveal-right").forEach(e=>o.observe(e));
+  const els=document.querySelectorAll(".reveal,.reveal-left,.reveal-right");
+  if(reduceMotion||!("IntersectionObserver" in window)){els.forEach(e=>e.classList.add("visible"));return}
+  const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("visible");o.unobserve(e.target)}}),{threshold:.08,rootMargin:"0px 0px -40px 0px"});
+  els.forEach(e=>o.observe(e));
 }
-function initScrollProgress(){const b=document.getElementById("scroll-progress");if(!b)return;window.addEventListener("scroll",()=>{b.style.width=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100)+"%"},{passive:true})}
-function initBackToTop(){const b=document.getElementById("back-to-top");if(!b)return;window.addEventListener("scroll",()=>{b.classList.toggle("show",window.scrollY>500)},{passive:true});b.addEventListener("click",()=>window.scrollTo({top:0,behavior:"smooth"}))}
-function initMobileNav(){const t=document.getElementById("nav-toggle"),m=document.getElementById("nav-menu");if(!t||!m)return;t.addEventListener("click",()=>m.classList.toggle("open"));m.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>m.classList.remove("open")))}
-function initNavHighlight(){const ss=document.querySelectorAll("section[id]"),ls=document.querySelectorAll("nav a[href^='#']");window.addEventListener("scroll",()=>{let c="";ss.forEach(s=>{if(window.scrollY>=s.offsetTop-100)c=s.id});ls.forEach(a=>{a.style.color=a.getAttribute("href")==="#"+c?"var(--accent)":""})},{passive:true})}
+function initScroll(){
+  const bar=document.getElementById("scroll-progress"),top=document.getElementById("back-to-top");
+  const ss=[...document.querySelectorAll("section[id]")],ls=[...document.querySelectorAll("nav a[href^='#']")];
+  let ticking=false;
+  addEventListener("scroll",()=>{if(ticking)return;ticking=true;requestAnimationFrame(()=>{
+    const y=scrollY,max=document.documentElement.scrollHeight-innerHeight;
+    if(bar)bar.style.width=(y/max*100)+"%";
+    if(top)top.classList.toggle("show",y>600);
+    let cur="";ss.forEach(s=>{if(y>=s.offsetTop-140)cur=s.id});
+    ls.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+cur));
+    ticking=false})},{passive:true});
+  if(top)top.addEventListener("click",()=>scrollTo({top:0,behavior:"smooth"}));
+}
+function initMobileNav(){const t=document.getElementById("nav-toggle"),m=document.getElementById("nav-menu");if(!t||!m)return;
+  t.addEventListener("click",()=>m.classList.toggle("open"));m.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>m.classList.remove("open")))}
 
-/* Bootstrap */
+/* ---------- Bootstrap ---------- */
 document.addEventListener("DOMContentLoaded",()=>{
-  const h=(location.hash||"").replace("#","").toLowerCase();
-  const init=content[h]?h:"en";
-  applyContent(content[init]);setActiveChip(init);renderPublications();
-  initLanguageSwitcher();initParticles();initScrollReveal();
-  initScrollProgress();initBackToTop();initMobileNav();initNavHighlight();
+  initTheme();
+  const h=(location.hash||"").replace("#","").toLowerCase(),init=content[h]?h:"en";
+  applyContent(content[init]);setActiveChip(init);renderPublications();initPubFilters();
+  const y=document.getElementById("year");if(y)y.textContent=new Date().getFullYear();
+  initLanguageSwitcher();initParticles();initCursorGlow();initSpotlight();initTilt();initMagnetic();
+  initScrollReveal();initCounters();initScroll();initMobileNav();
 });
