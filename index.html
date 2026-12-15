@@ -1,38 +1,45 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Yash Pandey — Energy Engineer &amp; Researcher</title>
-  <meta name="description" content="Ph.D. researcher in Hybrid Renewable Energy Microgrids at Shizuoka University, Japan. 7 publications, 47 citations."/>
+  <meta name="description" content="Ph.D. researcher in Hybrid Renewable Energy Microgrids at Shizuoka University, Japan."/>
   <meta name="author" content="Yash Pandey"/>
-  <meta name="copyright" content="© 2025 Yash Pandey — Matsuo Lab, Shizuoka University"/>
   <meta name="robots" content="index, follow"/>
-  <meta name="theme-color" content="#f8faf9"/>
+  <meta name="theme-color" content="#07100d"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet"/>
-  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..800;1,9..144,300..600&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css?v=11"/>
 </head>
 <body>
 
 <div id="scroll-progress"></div>
-<canvas id="particles-canvas"></canvas>
+<canvas id="particles-canvas" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+<div id="cursor-glow" aria-hidden="true"></div>
 
-<!-- Language Selector -->
-<div class="language-selector glass" id="lang-switcher" aria-label="Language selector">
-  <button class="chip is-active" data-lang="en" aria-pressed="true">EN</button>
-  <button class="chip" data-lang="ja" aria-pressed="false">日本語</button>
-  <button class="chip" data-lang="zh" aria-pressed="false">中文</button>
-  <button class="chip" data-lang="hi" aria-pressed="false">हिंदी</button>
-  <button class="chip" data-lang="ko" aria-pressed="false">한국어</button>
+<!-- Top bar: language + theme -->
+<div class="topbar">
+  <div class="language-selector" id="lang-switcher" aria-label="Language selector">
+    <button class="chip is-active" data-lang="en" aria-pressed="true">EN</button>
+    <button class="chip" data-lang="ja" aria-pressed="false">日本語</button>
+    <button class="chip" data-lang="zh" aria-pressed="false">中文</button>
+    <button class="chip" data-lang="hi" aria-pressed="false">हिंदी</button>
+    <button class="chip" data-lang="ko" aria-pressed="false">한국어</button>
+  </div>
+  <button id="theme-toggle" class="theme-toggle" aria-label="Toggle light and dark theme">
+    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/></svg>
+  </button>
 </div>
 
 <!-- Navigation -->
 <nav aria-label="Primary">
   <div class="nav-inner">
-    <a class="brand" href="#hero" aria-label="Home">YP</a>
-    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu"><span></span><span></span><span></span></button>
+    <a class="brand" href="#hero" aria-label="Home"><span>Y</span><span>P</span></a>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu"><span></span><span></span></button>
     <ul id="nav-menu">
       <li><a id="nav-about" href="#about">About</a></li>
       <li><a id="nav-education" href="#education">Education</a></li>
@@ -47,59 +54,69 @@
 </nav>
 
 <!-- ═══ HERO ═══ -->
-<section id="hero" class="section hero">
-  <div class="hero-content">
-    <div class="hero-eyebrow" id="hero-eyebrow">Ph.D. Researcher · Shizuoka University, Japan</div>
-    <h1 id="hero-title">Yash Pandey</h1>
-    <p id="hero-subtitle">Engineering sustainable energy solutions through hybrid renewable microgrids, AI-driven optimization, and data-driven rural electrification</p>
+<section id="hero" class="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-eyebrow"><span class="pulse"></span><span id="hero-eyebrow">Ph.D. Researcher · Shizuoka University, Japan</span></div>
+      <h1 id="hero-title" class="hero-title">Yash Pandey</h1>
+      <p id="hero-subtitle" class="hero-sub">Engineering sustainable energy solutions through hybrid renewable microgrids, AI-driven optimization, and data-driven rural electrification</p>
 
-    <div class="cta-row">
-      <a href="#about" class="cta3d" id="hero-cta">
-        Explore My Work
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
-      </a>
-      <a href="https://scholar.google.com/citations?user=XkFi_YgAAAAJ&hl=en" target="_blank" rel="noopener" class="cta-outline" id="hero-cta-scholar">
-        Google Scholar
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-      </a>
+      <div class="cta-row">
+        <a href="#about" class="btn btn-primary magnetic">
+          <span id="hero-cta">Explore My Work</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a href="https://scholar.google.com/citations?user=XkFi_YgAAAAJ&hl=en" target="_blank" rel="noopener" class="btn btn-ghost magnetic">
+          <span id="hero-cta-scholar">Google Scholar</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M8 7h9v9"/></svg>
+        </a>
+      </div>
+
+      <div class="social-row">
+        <a href="https://scholar.google.com/citations?user=XkFi_YgAAAAJ&hl=en" target="_blank" rel="noopener" class="social-link" title="Google Scholar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l10-7 10 7"/><circle cx="12" cy="14" r="4"/></svg></a>
+        <a href="https://www.linkedin.com/in/yash-pandey-51b181162/" target="_blank" rel="noopener" class="social-link" title="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="4"/><path d="M8 11v5M8 8v.01M12 16v-5M16 16v-3a2 2 0 00-4 0"/></svg></a>
+        <a href="https://www.researchgate.net/profile/Yash-Pandey-6" target="_blank" rel="noopener" class="social-link" title="ResearchGate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 17V9h3a2 2 0 010 4H9M12 13l3 4"/></svg></a>
+        <a href="mailto:yashpdelhi@gmail.com" class="social-link" title="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="M22 6l-10 7L2 6"/></svg></a>
+      </div>
     </div>
 
-    <!-- Social Icons (small, 36px circles) -->
-    <div class="social-row">
-      <a href="https://scholar.google.com/citations?user=XkFi_YgAAAAJ&hl=en" target="_blank" rel="noopener" class="social-link" title="Google Scholar">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 10l10-7 10 7"/><path d="M12 14a4 4 0 100-8 4 4 0 000 8z"/><path d="M12 14v4"/></svg>
-      </a>
-      <a href="https://www.linkedin.com/in/yash-pandey-51b181162/" target="_blank" rel="noopener" class="social-link" title="LinkedIn">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="3"/><line x1="8" y1="11" x2="8" y2="16"/><line x1="8" y1="8" x2="8" y2="8.01"/><line x1="12" y1="16" x2="12" y2="11"/><path d="M16 16v-3a2 2 0 00-4 0"/></svg>
-      </a>
-      <a href="https://www.researchgate.net/profile/Yash-Pandey-6" target="_blank" rel="noopener" class="social-link" title="ResearchGate">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9 9h3a2 2 0 010 4h-3"/><line x1="9" y1="9" x2="9" y2="17"/><line x1="12" y1="13" x2="15" y2="17"/></svg>
-      </a>
-      <a href="mailto:yashpdelhi@gmail.com" class="social-link" title="Email">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><polyline points="22,4 12,13 2,4"/></svg>
-      </a>
-    </div>
-
-    <!-- Stats -->
-    <div class="stats-bar">
-      <div class="stat-item"><span class="stat-num" id="stat-pubs">7</span><span class="stat-label" id="stat-pubs-l">Publications</span></div>
-      <div class="stat-item"><span class="stat-num" id="stat-citations">47</span><span class="stat-label" id="stat-citations-l">Citations</span></div>
-      <div class="stat-item"><span class="stat-num" id="stat-countries">4</span><span class="stat-label" id="stat-countries-l">Countries</span></div>
-      <div class="stat-item"><span class="stat-num" id="stat-years">6+</span><span class="stat-label" id="stat-years-l">Years Research</span></div>
+    <!-- Orbit visual: a microgrid "solar system" -->
+    <div class="orbit-wrap" aria-hidden="true">
+      <div class="orbit-core"><span>☀</span></div>
+      <div class="orbit o1"><i class="node n-pv">PV</i></div>
+      <div class="orbit o2"><i class="node n-bess">BESS</i></div>
+      <div class="orbit o3"><i class="node n-dg">DG</i><i class="node n-load">LOAD</i></div>
     </div>
   </div>
+
+  <div class="stats-bar">
+    <div class="stat-item"><span class="stat-num" id="stat-pubs">7</span><span class="stat-label" id="stat-pubs-l">Publications</span></div>
+    <div class="stat-item"><span class="stat-num" id="stat-citations">47</span><span class="stat-label" id="stat-citations-l">Citations</span></div>
+    <div class="stat-item"><span class="stat-num" id="stat-countries">4</span><span class="stat-label" id="stat-countries-l">Countries</span></div>
+    <div class="stat-item"><span class="stat-num" id="stat-years">6+</span><span class="stat-label" id="stat-years-l">Years Research</span></div>
+  </div>
+
+  <a href="#about" class="scroll-cue" aria-label="Scroll down"><span></span></a>
 </section>
 
-<div class="section-divider"></div>
+<!-- Marquee -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Solar PV</span><b>✦</b><span>Battery Storage</span><b>✦</b><span>Hybrid Microgrids</span><b>✦</b><span>AI Optimization</span><b>✦</b><span>Rural Electrification</span><b>✦</b><span>Net-Zero Pathways</span><b>✦</b>
+    <span>Solar PV</span><b>✦</b><span>Battery Storage</span><b>✦</b><span>Hybrid Microgrids</span><b>✦</b><span>AI Optimization</span><b>✦</b><span>Rural Electrification</span><b>✦</b><span>Net-Zero Pathways</span><b>✦</b>
+  </div>
+</div>
 
 <!-- ═══ ABOUT ═══ -->
 <section id="about" class="section">
   <div class="wrap">
-    <h2 id="about-title" class="section-title reveal">About Me</h2>
+    <div class="section-head reveal"><span class="sec-num">01</span><h2 id="about-title" class="section-title">About Me</h2></div>
     <div class="about-grid">
-      <div class="profile card3d reveal-left"><img id="img-profile" src="My profile photo 3.JPG" alt="Yash Pandey"/></div>
-      <div class="about-text card3d reveal-right">
-        <p id="about-text"></p>
+      <div class="profile reveal-left">
+        <div class="photo-frame tilt"><img id="img-profile" src="My profile photo 3.JPG" alt="Yash Pandey"/></div>
+      </div>
+      <div class="about-text card reveal-right">
+        <p id="about-text" class="lead"></p>
         <p id="about-hobbies"></p>
         <p id="about-affiliations"></p><ul id="about-affiliations-list" class="nice-list"></ul>
         <p id="about-freelance"></p><ul id="about-freelance-list" class="nice-list"></ul>
@@ -109,123 +126,119 @@
   </div>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- ═══ EDUCATION ═══ -->
-<section id="education" class="section alt-bg">
+<section id="education" class="section">
   <div class="wrap">
-    <h2 id="education-title" class="section-title reveal">Education</h2>
+    <div class="section-head reveal"><span class="sec-num">02</span><h2 id="education-title" class="section-title">Education</h2></div>
     <div class="split">
-      <div class="card3d reveal-left"><ul id="education-list" class="nice-list"></ul></div>
-      <div class="img-wrap card3d reveal-right"><img id="img-edu" src="combined institution photo.png" alt="Education institutions"/></div>
+      <div class="reveal-left"><ul id="education-list" class="timeline"></ul></div>
+      <div class="img-wrap card tilt reveal-right"><img id="img-edu" src="combined institution photo.png" alt="Education institutions"/></div>
     </div>
   </div>
 </section>
-
-<div class="section-divider"></div>
 
 <!-- ═══ EXPERIENCE ═══ -->
 <section id="experience" class="section">
   <div class="wrap">
-    <h2 id="experience-title" class="section-title reveal">Experience</h2>
-    <div class="split">
-      <div class="card3d reveal-left"><ul id="experience-list" class="nice-list"></ul></div>
-      <div class="img-wrap card3d reveal-right"><img id="img-exp" src="Experiences photo.png" alt="Experience collage"/></div>
+    <div class="section-head reveal"><span class="sec-num">03</span><h2 id="experience-title" class="section-title">Experience</h2></div>
+    <div class="split split-rev">
+      <div class="img-wrap card tilt reveal-left"><img id="img-exp" src="Experiences photo.png" alt="Experience collage"/></div>
+      <div class="reveal-right"><ul id="experience-list" class="timeline"></ul></div>
     </div>
   </div>
 </section>
-
-<div class="section-divider"></div>
 
 <!-- ═══ SKILLS ═══ -->
-<section id="skills" class="section alt-bg">
+<section id="skills" class="section">
   <div class="wrap">
-    <h2 id="skills-title" class="section-title reveal">Skills</h2>
-    <div class="grid-cards stagger-children reveal">
-      <div class="category card3d"><h3 id="skills-languages-title">Languages</h3><ul id="skills-languages-list" class="bullet-list"></ul></div>
-      <div class="category card3d"><h3 id="skills-courses-title">Courses</h3><ul id="skills-courses-list" class="bullet-list"></ul></div>
-      <div class="category card3d"><h3 id="skills-certifications-title">Certifications</h3><ul id="skills-certifications-list" class="bullet-list"></ul></div>
+    <div class="section-head reveal"><span class="sec-num">04</span><h2 id="skills-title" class="section-title">Skills</h2></div>
+    <div class="bento reveal">
+      <div class="card bento-a tilt"><h3 id="skills-languages-title">Languages</h3><ul id="skills-languages-list" class="pill-list"></ul></div>
+      <div class="card bento-b tilt"><h3 id="skills-courses-title">Courses</h3><ul id="skills-courses-list" class="bullet-list"></ul></div>
+      <div class="card bento-c"><h3 id="skills-certifications-title">Certifications</h3><ul id="skills-certifications-list" class="pill-list small"></ul></div>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
-<!-- ═══ RESEARCH & PUBLICATIONS ═══ -->
+<!-- ═══ RESEARCH ═══ -->
 <section id="research" class="section">
   <div class="wrap">
-    <h2 id="research-title" class="section-title reveal">Research &amp; Publications</h2>
+    <div class="section-head reveal"><span class="sec-num">05</span><h2 id="research-title" class="section-title">Research &amp; Publications</h2></div>
 
-    <h3 id="research-areas-title" class="reveal" style="text-align:center;font-size:.85rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;letter-spacing:2px;margin-bottom:1rem">Research Areas</h3>
+    <h3 id="research-areas-title" class="mini-title reveal">Research Areas</h3>
     <div class="research-visuals reveal">
-      <div class="rv-card"><div class="rv-icon">☀️</div><div class="rv-label">Solar PV</div></div>
-      <div class="rv-card"><div class="rv-icon">🔋</div><div class="rv-label">Battery Storage</div></div>
-      <div class="rv-card"><div class="rv-icon">⚡</div><div class="rv-label">Hybrid Microgrids</div></div>
-      <div class="rv-card"><div class="rv-icon">🤖</div><div class="rv-label">AI Optimization</div></div>
-      <div class="rv-card"><div class="rv-icon">🏘️</div><div class="rv-label">Rural Electrification</div></div>
-      <div class="rv-card"><div class="rv-icon">🌍</div><div class="rv-label">Net-Zero Pathways</div></div>
+      <div class="rv-card tilt"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></svg><div class="rv-label">Solar PV</div></div>
+      <div class="rv-card tilt"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="16" height="10" rx="2"/><path d="M22 11v2M7 10v4M11 10v4"/></svg><div class="rv-label">Battery Storage</div></div>
+      <div class="rv-card tilt"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><div class="rv-label">Hybrid Microgrids</div></div>
+      <div class="rv-card tilt"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg><div class="rv-label">AI Optimization</div></div>
+      <div class="rv-card tilt"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V11l7-5 7 5v10M10 21v-5h4v5"/></svg><div class="rv-label">Rural Electrification</div></div>
+      <div class="rv-card tilt"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 014 13c0-6 8-11 16-11 0 8-5 16-11 16"/><path d="M4 21c3-6 7-9 12-11"/></svg><div class="rv-label">Net-Zero Pathways</div></div>
     </div>
 
-    <div class="card3d reveal" style="margin-bottom:1.5rem">
-      <h3 style="margin-bottom:.8rem;font-size:1rem">All Publications <span style="font-size:.78rem;color:var(--text-muted);font-weight:400;margin-left:6px">— <a href="https://scholar.google.com/citations?user=XkFi_YgAAAAJ&hl=en" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none">View on Google Scholar ↗</a></span></h3>
+    <div class="card pubs-card reveal">
+      <div class="pubs-head">
+        <h3>All Publications</h3>
+        <div class="pub-filters" id="pub-filters">
+          <button class="filter is-active" data-f="all">All</button>
+          <button class="filter" data-f="journal">Journal</button>
+          <button class="filter" data-f="conference">Conference</button>
+          <button class="filter" data-f="chapter">Chapter</button>
+        </div>
+        <a class="scholar-link" href="https://scholar.google.com/citations?user=XkFi_YgAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+      </div>
       <div id="publications-list"></div>
     </div>
 
-    <div class="card3d reveal">
+    <div class="card reveal" style="margin-top:1.5rem">
       <h3 id="conferences-title">Conferences</h3>
       <ul id="conferences-list" class="bullet-list"></ul>
     </div>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- ═══ VOLUNTEER ═══ -->
-<section id="volunteer" class="section alt-bg">
+<section id="volunteer" class="section">
   <div class="wrap">
-    <h2 id="volunteer-title" class="section-title reveal">Volunteer Work</h2>
-    <p id="volunteer-text" class="card3d reveal" style="padding:2rem"></p>
+    <div class="section-head reveal"><span class="sec-num">06</span><h2 id="volunteer-title" class="section-title">Volunteer Work</h2></div>
+    <p id="volunteer-text" class="card quote reveal"></p>
   </div>
 </section>
-
-<div class="section-divider"></div>
 
 <!-- ═══ REFERENCES ═══ -->
 <section id="references" class="section">
   <div class="wrap">
-    <h2 id="references-title" class="section-title reveal">References</h2>
-    <ul id="references-list" class="nice-list card3d reveal"></ul>
+    <div class="section-head reveal"><span class="sec-num">07</span><h2 id="references-title" class="section-title">References</h2></div>
+    <ul id="references-list" class="ref-grid reveal"></ul>
   </div>
 </section>
 
-<div class="section-divider"></div>
-
 <!-- ═══ CONTACT ═══ -->
-<section id="contact" class="section alt-bg">
+<section id="contact" class="section contact">
   <div class="wrap">
-    <h2 id="contact-title" class="section-title reveal">Contact</h2>
-    <div class="footer-grid">
-      <div class="footer-card glass card3d reveal">
+    <div class="section-head reveal"><span class="sec-num">08</span><h2 id="contact-title" class="section-title">Contact</h2></div>
+    <div class="contact-card card reveal">
+      <p class="contact-big">Let's build the<br/><em>grids of tomorrow.</em></p>
+      <div class="contact-info">
         <p id="contact-email"></p>
         <p id="contact-institutional-email"></p>
         <p id="contact-phone"></p>
-        <p class="contact-links" style="margin-top:.8rem">
+        <p class="contact-links">
           <a href="https://scholar.google.com/citations?user=XkFi_YgAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
           <a href="https://www.linkedin.com/in/yash-pandey-51b181162/" target="_blank" rel="noopener">LinkedIn ↗</a>
           <a href="https://www.researchgate.net/profile/Yash-Pandey-6" target="_blank" rel="noopener">ResearchGate ↗</a>
         </p>
-        <p id="contact-website">
-          Website: <a href="https://luminarytosavant.github.io/YASHPANDEY.github.io/" target="_blank" rel="noopener">luminarytosavant.github.io/YASHPANDEY.github.io</a>
-          <br/><span class="rights">© All rights reserved — Matsuo Labs &amp; Shizuoka University</span>
-        </p>
       </div>
     </div>
+    <footer class="foot">
+      <span>© <span id="year">2026</span> Yash Pandey · Matsuo Lab, Shizuoka University</span>
+      <span class="mono">34.71°N · 137.72°E — Hamamatsu</span>
+    </footer>
   </div>
 </section>
 
 <button id="back-to-top" aria-label="Back to top">↑</button>
 
-<script src="script.js?v=10"></script>
+<script src="script.js?v=11"></script>
 <script src="protect.js"></script>
 </body>
 </html>
